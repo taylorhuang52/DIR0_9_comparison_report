@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/4 後 50A/550mV（2101）重測批比較（日報 12/3 原測 vs 12/7 重測）</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--tx:#1c2430;--mu:#5d6b7c;--ac:#d9363e;--ok:#1f9d63;--bl:#2b5fd9;--bd:#dde2e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b222b;--tx:#e8edf3;--mu:#94a3b5;--ac:#ff6b73;--ok:#43c88a;--bl:#7ba2ff;--bd:#2c3744}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b222b;--tx:#e8edf3;--mu:#94a3b5;--ac:#ff6b73;--ok:#43c88a;--bl:#7ba2ff;--bd:#2c3744}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0;padding:4vh 6vw 9vh;display:none;flex-direction:column;overflow-y:auto}
+.slide.on{display:flex}
+h1{font-size:clamp(26px,4.2vw,48px);margin:.2em 0}
+h2{font-size:clamp(22px,3vw,34px);margin:0 0 .5em;border-left:6px solid var(--ac);padding-left:.5em}
+p,li{font-size:clamp(15px,1.7vw,21px);line-height:1.6}
+.mu{color:var(--mu)}.ac{color:var(--ac);font-weight:700}.ok{color:var(--ok);font-weight:700}
+ul{padding-left:1.2em;margin:.3em 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 20px}
+.big{font-size:clamp(28px,4vw,44px);font-weight:800}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:clamp(13px,1.5vw,18px)}
+th,td{border:1px solid var(--bd);padding:8px 12px;text-align:center}
+th{background:var(--bg)}
+.row{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:clamp(14px,1.6vw,19px)}
+.row .l{width:min(38%,300px)}
+.row .b{height:26px;border-radius:4px;min-width:2px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 16px;font-size:16px;cursor:pointer}
+#cnt{color:var(--mu);font-size:14px;min-width:60px;text-align:center}
+.sm table{font-size:clamp(11px,1.25vw,15px)}.sm th,.sm td{padding:3px 8px}.tg{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.85em;border:1px solid var(--bd)}.tA{color:var(--ac)}.sW{color:var(--ac)}.sN{color:var(--ok);font-weight:700}.tB,.tC{color:var(--ok)}.tabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:4px 14px;font-size:14px;cursor:pointer}.tabs button.on{background:var(--bl);color:#fff;border-color:var(--bl)}.ch{width:100%;max-width:1100px}.lg span{display:inline-block;margin-right:16px;font-size:14px}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}</style></head><body>
+<div class="deck">
+<section class="slide on"><p class="mu">比對 DailyReport 20261203（原測：12/1，2101）與 DailyReport 20261207（重測：12/4，2101）· 50A / 550mV · 資料至 12/5</p>
+<h1 style="font-size:clamp(20px,2.8vw,34px)">12/4 後 2101 機台重測 5 批（112 片），Initial CP yield 80.69% → 84.71%（+4.02 pt），原應救回約 2,580 顆 die，主要來自 DIR0 刷 die 減少 2,705 顆；實際數量待 P&amp;P 站挑 Die 比對</h1>
+<div class="grid" style="margin-top:2vh"><div class="card"><div class="mu">Initial CP yield（Total in 加權）</div><div class="big ok">+4.02 pt</div><div class="mu">80.69% → 84.71%，5 批全數提升</div></div><div class="card"><div class="mu">原應救回 die（Initial 基準）</div><div class="big ok">2,580</div><div class="mu">= （重測 − 原測 Initial yield）× 重測 Total in；平均每批 516</div></div><div class="card"><div class="mu">DIR0 刷 die</div><div class="big ok">3,946 → 1,241</div><div class="mu">占 Total in 6.15% → 1.95%（−2,705 die）</div></div></div></section>
+<section class="slide"><h2>逐批比較：原測（12/1）→ 重測（12/4）</h2><div class="tw sm"><table><tr><th>批號</th><th>測試時間</th><th>片數</th><th>Initial CP yield %</th><th>DIR0 % of Total in</th><th>Final yield %</th><th>原應救回 die</th></tr><tr><td>RK33672</td><td>12-01 22:05 → 12-04 18:41</td><td>15 → 15</td><td>74.82 → 82.23 <b class="ok">(+7.41)</b></td><td>9.32 → 1.65</td><td>– → 80.50</td><td class="ok">631</td></tr><tr><td>RK33673</td><td>12-01 19:35 → 12-04 17:42</td><td>24 → 24</td><td>78.29 → 82.37 <b class="ok">(+4.08)</b></td><td>6.79 → 2.32</td><td>– → 80.22</td><td class="ok">556</td></tr><tr><td>RK33746</td><td>12-01 21:05 → 12-04 20:12</td><td>24 → 23</td><td>84.67 → 86.20 <b class="ok">(+1.53)</b></td><td>3.04 → 1.55</td><td>– → 85.48</td><td class="ok">200</td></tr><tr><td>RK33759</td><td>12-01 18:04 → 12-04 21:45</td><td>25 → 25</td><td>79.63 → 84.11 <b class="ok">(+4.48)</b></td><td>6.75 → 2.15</td><td>77.07 → 83.21</td><td class="ok">636</td></tr><tr><td>RK33872</td><td>12-01 16:29 → 12-04 16:10</td><td>25 → 25</td><td>83.77 → 87.69 <b class="ok">(+3.92)</b></td><td>6.01 → 1.94</td><td>82.25 → 87.09</td><td class="ok">557</td></tr><tr><th>合計 / 加權</th><th></th><th>113 → 112</th><th>80.69 → 84.71 (+4.02)</th><th>6.15 → 1.95</th><th></th><th class="ok">2,580</th></tr></table></div>
+<ul><li>5 批同為 50A/550mV、同在 3380P-ATE-2101 測試；Initial 良率全數上升（+1.53 ~ +7.41 pt）。</li><li><b>RK33672</b>（15 片）原良率最低（74.82%），DIR0 794 → 141，增益最大；<b>RK33746</b> 原 DIR0 最低（415），增益最小（+1.53 pt），重測少 1 片（24 → 23）。</li><li>Final yield 原測列僅 RK33759、RK33872 有值（其餘 3 批 12/3 日報尚未回填，顯示 –）。</li></ul></section>
+<section class="slide"><h2>良率對比：Initial CP yield，原測 vs 重測</h2><div id="c1" class="ch"></div><div class="lg"><span><i style="background:var(--ac)"></i>原測 12/1</span><span><i style="background:var(--ok)"></i>重測 12/4</span></div><p class="mu">加權合計以各列 Total in 加權；5 批重測後 Initial yield 皆落在 82.2% ~ 87.7%，批間差距由原測 9.9 pt 縮小為 5.5 pt。</p></section>
+<section class="slide"><h2>各測項刷 die 占比（% of Total in）：原測 vs 重測</h2><div class="tabs"><button class="on" onclick="setV2('all',this)">合計 5 批</button><button onclick="setV2('RK33672',this)">RK33672</button><button onclick="setV2('RK33673',this)">RK33673</button><button onclick="setV2('RK33746',this)">RK33746</button><button onclick="setV2('RK33759',this)">RK33759</button><button onclick="setV2('RK33872',this)">RK33872</button></div><div id="c2" class="ch"></div><div class="lg"><span><i style="background:var(--ac)"></i>原測</span><span><i style="background:var(--ok)"></i>重測</span></div><p class="mu">DIR0 由 6.15% 降至 1.95%；VZ0 前後幾乎不變（1308 → 1273）；IR0 略增 83 die（10.77% → 10.99%）。AEC-Q 另列下頁。</p></section>
+<section class="slide"><h2>Pareto：各測項刷 die 減少量（原測 → 重測）</h2><div class="tabs"><button class="on" onclick="setV3('all',this)">合計 5 批</button><button onclick="setV3('RK33672',this)">RK33672</button><button onclick="setV3('RK33673',this)">RK33673</button><button onclick="setV3('RK33746',this)">RK33746</button><button onclick="setV3('RK33759',this)">RK33759</button><button onclick="setV3('RK33872',this)">RK33872</button></div><div id="c3" class="ch"></div><p class="mu" id="t3"></p></section>
+<section class="slide"><h2>AEC-Q 與 Final yield 對照</h2><div class="tw sm"><table><tr><th>批號</th><th>AEC-Q 刷 die（原 → 重）</th><th>Final yield %（原 → 重）</th><th>Final 增減 pt</th><th>Initial 增減 pt</th></tr><tr><td>RK33672</td><td>– → 147</td><td>– → 80.50</td><td>–</td><td>+7.41</td></tr><tr><td>RK33673</td><td>– → 295</td><td>– → 80.22</td><td>–</td><td>+4.08</td></tr><tr><td>RK33746</td><td>– → 95</td><td>– → 85.48</td><td>–</td><td>+1.53</td></tr><tr><td>RK33759</td><td>363 → 127</td><td>77.07 → 83.21</td><td>+6.14</td><td>+4.48</td></tr><tr><td>RK33872</td><td>215 → 85</td><td>82.25 → 87.09</td><td>+4.84</td><td>+3.92</td></tr></table></div>
+<ul><li>僅 RK33759、RK33872 兩批原測列有 AEC-Q 數據：合計 578 → 212 die，占 Total in 2.04% → 0.75%；這兩批 Final yield 增幅（+6.14 / +4.84 pt）均高於 Initial 增幅（+4.48 / +3.92 pt）。</li><li>其餘 3 批原測 AEC-Q 與 Final 在 12/3 日報為空或 0，無法計算含 AEC-Q 的救回數，故本簡報救回 die 僅以 Initial 基準計。</li></ul></section>
+<section class="slide"><h2>結論與資料限制</h2><ul><li><b>重測有效：</b>5 批 Initial yield 全數提升，加權 +4.02 pt；DIR0 減少 2,705 die，占各測項淨減少量（2,757 die）的 98%，與先前 9/17 後重測批的趨勢一致。</li><li><b>IR0 未改善：</b>6910 → 6993 die，仍占 Total in 約 11%，是重測後最大的刷 die 項，為後續改善重點。</li><li><b>Total out：</b>51,791 → 53,890 die（+2,099），含 Gain die 與片數變動（RK33746 少 1 片），與 2,580 的 Initial 基準不同。</li><li><b>資料來源：</b>12/3 日報含這 5 批 12/1 的 2101 原測列；12/7 日報中該 5 列已被 12/4 的重測列取代（同批號、同機台）。除此 5 批外，兩份日報無其他 50A/550mV 的 2101 重測紀錄。</li><li><b>限制：</b>救回 die 為依日報良率推算，實際需待 P&amp;P 站挑 Die 數量比對；原測 Final yield 缺值批以 – 表示。</li></ul></section>
+</div>
+</div>
+<div class="nav"><button id="p">◀</button><span id="cnt"></span><button id="n">▶</button></div>
+<script>
+var S=document.querySelectorAll('.slide'),i=0;
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,j){s.classList.toggle('on',j==i)});document.getElementById('cnt').textContent=(i+1)+' / '+S.length}
+document.getElementById('p').onclick=function(){go(i-1)};document.getElementById('n').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown')go(i+1);if(e.key=='ArrowLeft'||e.key=='PageUp')go(i-1)});
+go(0);
+</script><script>
+var D={"all": {"tin_o": 64184, "tin_r": 63616, "items": [["DIR0", 3946, 1241], ["IR0", 6910, 6993], ["VZ0", 1308, 1273], ["VF0", 179, 162], ["VF1", 22, 26], ["其他(VZ2/DVZ/IR2_1/contact)", 28, 31]]}, "RK33672": {"tin_o": 8520, "tin_r": 8520, "items": [["DIR0", 794, 141], ["IR0", 1051, 1089], ["VZ0", 267, 249], ["VF0", 16, 12], ["VF1", 1, 3], ["其他(VZ2/DVZ/IR2_1/contact)", 16, 20]]}, "RK33673": {"tin_o": 13632, "tin_r": 13632, "items": [["DIR0", 925, 316], ["IR0", 1680, 1729], ["VZ0", 273, 268], ["VF0", 67, 77], ["VF1", 8, 10], ["其他(VZ2/DVZ/IR2_1/contact)", 7, 4]]}, "RK33746": {"tin_o": 13632, "tin_r": 13064, "items": [["DIR0", 415, 203], ["IR0", 1339, 1280], ["VZ0", 274, 265], ["VF0", 53, 44], ["VF1", 5, 6], ["其他(VZ2/DVZ/IR2_1/contact)", 4, 5]]}, "RK33759": {"tin_o": 14200, "tin_r": 14200, "items": [["DIR0", 958, 305], ["IR0", 1678, 1707], ["VZ0", 228, 225], ["VF0", 25, 14], ["VF1", 4, 6], ["其他(VZ2/DVZ/IR2_1/contact)", 0, 0]]}, "RK33872": {"tin_o": 14200, "tin_r": 14200, "items": [["DIR0", 854, 276], ["IR0", 1162, 1188], ["VZ0", 266, 266], ["VF0", 18, 15], ["VF1", 4, 1], ["其他(VZ2/DVZ/IR2_1/contact)", 1, 2]]}},Y={"cats": ["RK33672", "RK33673", "RK33746", "RK33759", "RK33872", "\u52a0\u6b0a\u5408\u8a08"], "o": [74.82, 78.29, 84.67, 79.63, 83.77, 80.69327433628318], "r": [82.23, 82.37, 86.2, 84.11, 87.69, 84.71366071428572]};
+function svgEl(w,h){return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:1100px">'}
+function fmt(v,d){return v.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+function grouped(id,cats,sB,sA,ymin,ymax,dec,suffix){
+ var w=1000,h=340,l=68,b=60,t=20,pw=w-l-10,ph=h-b-t,n=cats.length,gw=pw/n,bw=Math.min(40,gw/2.6),o=svgEl(w,h);
+ for(var i=0;i<=4;i++){var v=ymin+(ymax-ymin)*i/4,y=t+ph-(ph*i/4);o+='<line x1="'+l+'" x2="'+(w-10)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)"/><text x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(v,(ymax-ymin)>=10?0:1)+suffix+'</text>'}
+ for(var k=0;k<n;k++){var cx=l+gw*k+gw/2;
+  [[sB[k],'var(--ac)',-bw-2],[sA[k],'var(--ok)',2]].forEach(function(p){var hh=Math.max(0,(p[0]-ymin)/(ymax-ymin)*ph),x=cx+p[2];
+   o+='<rect x="'+x+'" y="'+(t+ph-hh)+'" width="'+bw+'" height="'+hh+'" fill="'+p[1]+'" rx="2"/><text x="'+(x+bw/2)+'" y="'+(t+ph-hh-4)+'" text-anchor="middle" style="fill:var(--tx);font-size:'+(n>=8?10:13)+'px">'+fmt(p[0],dec)+'</text>'});
+  o+='<text x="'+cx+'" y="'+(h-b+18)+'" text-anchor="middle" style="fill:var(--tx);font-size:12px">'+cats[k]+'</text>'}
+ document.getElementById(id).innerHTML=o+'</svg>'}
+function tab(el){var p=el.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.remove('on');el.classList.add('on')}
+function setV3(k,el){if(el)tab(el);var d=D[k],it=d.items.map(function(x){return[x[0],x[1]-x[2]]}).sort(function(p,q){return q[1]-p[1]});
+ var pos=it.filter(function(x){return x[1]>0}),neg=it.filter(function(x){return x[1]<=0&&Math.abs(x[1])>=1}),all=pos.concat(neg),w=1000,h=380,l=60,r=60,bt=70,t=20,pw=w-l-r,ph=h-bt-t,n=all.length,gw=pw/n,bw=Math.min(50,gw*0.6);
+ var sum=pos.reduce(function(s,x){return s+x[1]},0),mx=pos[0][1]*1.1,mn=neg.length?Math.min.apply(null,neg.map(function(x){return x[1]}))*1.2:0,rng=mx-mn,zy=t+ph*mx/rng,o=svgEl(w,h);
+ o+='<line x1="'+l+'" x2="'+(w-r)+'" y1="'+zy+'" y2="'+zy+'" stroke="var(--mu)"/>';
+ for(var i=0;i<=4;i++){var y=t+(zy-t)*i/4;o+='<text x="'+(w-r+6)+'" y="'+(y+4)+'">'+(100-25*i)+'%</text>'}
+ var cum=0,pts=[];
+ all.forEach(function(x,k){var cx=l+gw*k+gw/2,v=x[1],hh=Math.abs(v)/rng*ph,y=v>=0?zy-hh:zy,col=v>=0?'var(--ok)':'var(--ac)';
+  o+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+hh+'" fill="'+col+'" rx="2"/><text x="'+cx+'" y="'+(v>=0?y-4:y+hh+12)+'" text-anchor="middle" style="fill:var(--tx)">'+(v>0?'-':'+')+fmt(Math.abs(v))+'</text><text x="'+cx+'" y="'+(h-10)+'" text-anchor="middle" style="fill:var(--tx);font-size:12px">'+x[0]+'</text>';
+  if(v>0){cum+=v;pts.push([cx,zy-(zy-t)*cum/sum]) }});
+ o+='<polyline fill="none" stroke="var(--bl)" stroke-width="2" points="'+pts.map(function(p){return p[0]+','+p[1]}).join(' ')+'"/>';
+ pts.forEach(function(p){o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="var(--bl)"/>'});
+ document.getElementById('c3').innerHTML=o+'</svg>';
+ document.getElementById('t3').innerHTML='綠柱：重測後減少的 die 數（由大到小），紅柱：增加的 die 數；藍線：減少量累計占比（僅計減少項）。共減少 '+fmt(sum)+' die；其中 '+pos[0][0]+' 占 '+fmt(pos[0][1]/sum*100,1)+'%。'}
+
+function drawV1(){grouped('c1',Y.cats,Y.o,Y.r,70,90,2,'%')}
+function setV2(k,el){if(el)tab(el);var d=D[k],c=[],a=[],b=[];d.items.forEach(function(it){c.push(it[0]);b.push(it[1]/d.tin_o*100);a.push(it[2]/d.tin_r*100)});var m=Math.max.apply(null,b.concat(a));grouped('c2',c,b,a,0,Math.ceil(m*1.15*2)/2,2,'%')}
+drawV1();setV2('all');setV3('all');
+</script></body></html>
